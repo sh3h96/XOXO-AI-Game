@@ -1,41 +1,41 @@
-# لعبة إكس أو (XOXO) بالذكاء الاصطناعي 🎮
+# AI Tic-Tac-Toe (XOXO) Game 🎮
 
-هذا المشروع عبارة عن لعبة "إكس أو" (Tic-Tac-Toe) التفاعلية تم برمجتها باستخدام لغة بايثون (Python) ومكتبة `pygame` للواجهة الرسومية. ما يميز هذا المشروع هو دمج **الذكاء الاصطناعي** باستخدام خوارزمية **Minimax**، مما يجعل الحاسوب خصماً لا يُقهر!
+This project is an interactive "Tic-Tac-Toe" (XOXO) game programmed in Python using the `pygame` library for the graphical user interface. What makes this project special is the integration of **Artificial Intelligence** using the **Minimax** algorithm, making the computer an unbeatable opponent!
 
-## ✨ مميزات المشروع
-- **واجهة رسومية بسيطة وأنيقة** تم بناؤها باستخدام مكتبة `pygame`.
-- **ذكاء اصطناعي لا يُقهر**: يستخدم الحاسوب خوارزمية Minimax لحساب جميع الحركات الممكنة واختيار الحركة الأفضل دائماً، مما يعني أنك لن تستطيع الفوز عليه (في أفضل الأحوال يمكنك التعادل).
-- **إعادة اللعب التلقائية**: عند انتهاء اللعبة (سواء بالتعادل أو فوز أحد الأطراف)، تظهر رسالة بالنتيجة وتتم إعادة تهيئة اللوحة تلقائياً.
+## ✨ Features
+- **Simple and Elegant GUI**: Built using the `pygame` library.
+- **Unbeatable AI**: The computer uses the Minimax algorithm to calculate all possible moves and always chooses the best one, meaning you can never win against it (at best, you can draw).
+- **Auto Restart**: When the game ends (whether by draw or a win), a message displays the result, and the board resets automatically.
 
-## 🛠️ المتطلبات (الرزم البرمجية)
-لتشغيل هذا المشروع، ستحتاج إلى تثبيت لغة بايثون بالإضافة إلى بعض المكتبات الأساسية. المكتبات المطلوبة هي:
-1. `pygame`: لإنشاء الواجهة الرسومية والتفاعل مع حركات الماوس.
-2. `numpy`: لإنشاء مصفوفة اللعبة وإدارتها برمجياً (للتحقق من الفوز والتعادل بطريقة رياضية سريعة).
+## 🛠️ Prerequisites (Packages)
+To run this project, you need to install Python along with a few essential libraries. The required libraries are:
+1. `pygame`: To create the graphical interface and interact with mouse clicks.
+2. `numpy`: To create and manage the game matrix programmatically (for fast mathematical win/draw checks).
 
-### خطوات التثبيت:
-افتح سطر الأوامر (Terminal أو CMD) وقم بتنفيذ الأمر التالي لتثبيت الحزم المطلوبة:
+### Installation Steps:
+Open your terminal or command prompt (CMD) and run the following command to install the required packages:
 ```bash
 pip install pygame numpy
 ```
 
-## 🚀 كيفية تشغيل المشروع (من الألف إلى الياء)
-المشروع مكتوب داخل ملف (Jupyter Notebook `Untitled5.ipynb`)، اتبع الخطوات التالية لتشغيله:
+## 🚀 How to Run the Project (Step-by-Step)
+The project is written inside a Jupyter Notebook file (`Untitled5.ipynb`). Follow these steps to run it:
 
-1. **تأكد من تثبيت الحزم** المذكورة أعلاه.
-2. افتح الملف `Untitled5.ipynb` باستخدام أي محرر يدعم بيئة Jupyter (مثل VS Code أو Jupyter Notebook).
-3. قم بتشغيل الخلية (Cell) التي تحتوي على كود اللعبة بالضغط على زر التشغيل (Run) أو `Shift + Enter`.
-4. ستنبثق لك نافذة اللعبة مباشرة بعنوان (XOXO Game).
-5. الدور الأول دائماً للاعب (أنت تلعب بـ X أو الدوائر الحمراء). انقر بالماوس على أي مربع فارغ لتبدأ اللعب، وسيقوم الذكاء الاصطناعي بالرد عليك فوراً!
+1. **Ensure you have installed the required packages** mentioned above.
+2. Open the file `Untitled5.ipynb` using any editor that supports Jupyter environments (like VS Code or Jupyter Notebook).
+3. Run the cell containing the game code by clicking the **Run** button or pressing `Shift + Enter`.
+4. The game window will pop up immediately with the title "XOXO Game".
+5. The first turn is always yours (you play as X or red circles). Click on any empty square to start playing, and the AI will respond instantly!
 
-## 🧠 كيف يعمل الذكاء الاصطناعي (شرح الخوارزمية)
-يعتمد الحاسوب على خوارزمية **Minimax**، وهي خوارزمية رياضية تُستخدم في نظرية الألعاب لتحديد الحركة المثالية.
-- **الفكرة الأساسية**: يقوم الحاسوب بمحاكاة جميع الحركات الممكنة في اللعبة من اللحظة الحالية وحتى النهاية.
-- **التقييم**:
-  - يعطي الحاسوب لنفسه نقطة (+1) إذا وجد مساراً يؤدي لفوزه.
-  - يعطي نقطة (-1) إذا كان المسار يؤدي لفوزك أنت.
-  - يعطي (0) للتعادل.
-- **اتخاذ القرار**: يختار الحاسوب المسار الذي يضمن له الفوز، أو التعادل كأسوأ احتمال، ويقوم بصد أي حركة قد تؤدي لفوزك. 
-- برمجياً: الدالة `best_move()` تتولى تجربة كل حركة على اللوحة وتمريرها لدالة `minimax()` لتقييمها واختيار الحركة ذات التقييم الأعلى.
+## 🧠 How the AI Works (Minimax Algorithm)
+The computer relies on the **Minimax** algorithm, a mathematical algorithm used in game theory to determine the optimal move.
+- **Core Concept**: The computer simulates all possible future moves in the game from the current state to the very end.
+- **Evaluation**:
+  - The computer gives itself a score of (+1) if it finds a path leading to its victory.
+  - It gives a score of (-1) if the path leads to your victory.
+  - It gives (0) for a draw.
+- **Decision Making**: The computer chooses the path that guarantees a win, or a draw as the worst-case scenario, actively blocking any move that might lead to your victory. 
+- **In the Code**: The `best_move()` function tries every possible move on the board and passes it to the `minimax()` function for evaluation, ultimately selecting the move with the highest score.
 
 ---
-تم رفع هذا المشروع كنموذج تطبيقي لدمج الألعاب الكلاسيكية مع خوارزميات الذكاء الاصطناعي.
+This project is uploaded as a practical example of integrating classic games with artificial intelligence algorithms.
